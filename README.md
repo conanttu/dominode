@@ -23,50 +23,33 @@
 
 ## 快速启动
 
-### 方式一：Docker Compose（推荐）
-
-```bash
-# 1. 克隆仓库
-git clone <your-repo-url>
-cd dominode
-
-# 2. 配置环境变量
-cp .env.example .env
-# 编辑 .env，填写你的 OPENAI_API_KEY
-
-# 3. 启动所有服务
-docker compose up --build
-
-# 4. 访问应用
-# Web: http://localhost:3000
-# API: http://localhost:3014/v1/healthz
-```
-
-### 方式二：本地开发
-
 **前置要求**:
 - Node.js 18+
 - pnpm 9+
-- PostgreSQL 16 (需要 pgvector 扩展)
-- Redis 7+
+- Docker（用于运行 PostgreSQL 和 Redis）
 
 ```bash
-# 1. 安装依赖
+# 1. 克隆仓库并安装依赖
+git clone <your-repo-url>
+cd dominode
 pnpm install
 
 # 2. 配置环境变量
 cp .env.example .env
-# 编辑 .env，配置数据库和 Redis 连接
+# 编辑 .env，填写你的 OPENAI_API_KEY（可选）
 
-# 3. 初始化数据库
-# 确保 PostgreSQL 已启动，然后 API 会自动创建表和扩展
+# 3. 启动后端（Docker 运行 postgres + redis + api）
+docker compose up postgres redis api --build -d
 
-# 4. 启动开发服务器
-pnpm dev
+# 4. 启动前端（本地，支持热重载）
+pnpm dev:web
 
-# 或者分别启动
-pnpm dev:web   # 前端: http://localhost:3000
-pnpm dev:api   # 后端: http://localhost:3014
+# 5. 访问应用
+# Web: http://localhost:3000
+# API: http://localhost:3014/v1/healthz
+
+# 停止服务
+docker compose down
 ```
 
 ## 环境变量说明
